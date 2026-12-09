@@ -1,4 +1,3 @@
-
 <nav x-data="{ open: false }" class="bg-white border-b border-gray-100">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -40,6 +39,19 @@
                     <!-- Venue Discovery -->
                     <x-nav-link :href="route('venues.index')" :active="request()->routeIs('venues.*')">
                         Venues
+                    </x-nav-link>
+
+                    <!-- Feature 15: Safety and Moderation -->
+                    <x-nav-link :href="route('members.index')" :active="request()->routeIs('members.*')">
+                        Members
+                    </x-nav-link>
+
+                    <x-nav-link :href="route('blocks.index')" :active="request()->routeIs('blocks.*')">
+                        Blocked Users
+                    </x-nav-link>
+
+                    <x-nav-link :href="route('reports.index')" :active="request()->routeIs('reports.*')">
+                        My Reports
                     </x-nav-link>
                 </div>
             </div>
@@ -120,6 +132,19 @@
             <!-- Venue Discovery -->
             <x-responsive-nav-link :href="route('venues.index')" :active="request()->routeIs('venues.*')">
                 Venues
+            </x-responsive-nav-link>
+
+            <!-- Feature 15: Safety and Moderation -->
+            <x-responsive-nav-link :href="route('members.index')" :active="request()->routeIs('members.*')">
+                Members
+            </x-responsive-nav-link>
+
+            <x-responsive-nav-link :href="route('blocks.index')" :active="request()->routeIs('blocks.*')">
+                Blocked Users
+            </x-responsive-nav-link>
+
+            <x-responsive-nav-link :href="route('reports.index')" :active="request()->routeIs('reports.*')">
+                My Reports
             </x-responsive-nav-link>
         </div>
 

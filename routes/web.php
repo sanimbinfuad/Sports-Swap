@@ -8,6 +8,9 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\SportController as AdminSportController;
 use App\Http\Controllers\SportController;
 use App\Http\Controllers\VenueController;
+use App\Http\Controllers\MemberController;
+use App\Http\Controllers\BlockController;
+use App\Http\Controllers\ReportController;
 
 
 Route::get('/', function () {
@@ -54,6 +57,23 @@ Route::middleware('auth')->group(function () {
     Route::resource('goals', LearningGoalController::class)->except(['show']);
     Route::view('/matches', 'coming-soon', ['title' => 'Matches'])->name('matches.index');
     Route::view('/swaps', 'coming-soon', ['title' => 'Swaps'])->name('swaps.index');
+});
+
+
+Route::middleware('auth')->group(function () {
+    // Member discovery and profiles
+    Route::get('/members', [MemberController::class, 'index'])->name('members.index');
+    Route::get('/members/{user}', [MemberController::class, 'show'])->name('members.show');
+
+    // Blocking
+    Route::get('/blocked-users', [BlockController::class, 'index'])->name('blocks.index');
+    Route::post('/members/{user}/block', [BlockController::class, 'store'])->name('members.block');
+    Route::delete('/members/{user}/block', [BlockController::class, 'destroy'])->name('members.unblock');
+
+    // Reporting
+    Route::get('/members/{user}/report', [ReportController::class, 'create'])->name('reports.create');
+    Route::post('/members/{user}/report', [ReportController::class, 'store'])->name('reports.store');
+    Route::get('/my-reports', [ReportController::class, 'index'])->name('reports.index');
 });
 
 
