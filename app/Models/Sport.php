@@ -15,6 +15,16 @@ class Sport extends Model
         return $this->belongsTo(SportCategory::class, 'sport_category_id');
     }
 
+    public function userSkills()
+    {
+        return $this->hasMany(UserSkill::class);
+    }
+
+    public function learningGoals()
+    {
+        return $this->hasMany(LearningGoal::class);
+    }
+
     public function scopeActive($query)
     {
         return $query->where('is_active', true);

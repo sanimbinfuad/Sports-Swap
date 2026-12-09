@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\LearningGoalController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SkillController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\SportController as AdminSportController;
@@ -40,7 +42,8 @@ Route::view('/about', 'about')->name('about');
 Route::get('/sports', [SportController::class, 'index'])->name('sports.index');
 
 Route::middleware('auth')->group(function () {
-    Route::view('/skills', 'coming-soon', ['title' => 'My Skills'])->name('skills.index');
+    Route::resource('skills', SkillController::class)->except(['show']);
+    Route::resource('goals', LearningGoalController::class)->except(['show']);
     Route::view('/matches', 'coming-soon', ['title' => 'Matches'])->name('matches.index');
     Route::view('/swaps', 'coming-soon', ['title' => 'Swaps'])->name('swaps.index');
 });

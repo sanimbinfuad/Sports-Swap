@@ -76,4 +76,14 @@ class User extends Authenticatable
     {
         $this->update(['status' => 'active']);
     }
+
+    public function skills()
+    {
+        return $this->hasMany(UserSkill::class);
+    }
+
+    public function learningGoals()
+    {
+        return $this->hasMany(LearningGoal::class);
+    }
 }
