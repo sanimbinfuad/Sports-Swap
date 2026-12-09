@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\SportController as AdminSportController;
 use App\Http\Controllers\SportController;
+use App\Http\Controllers\VenueController;
 
 
 Route::get('/', function () {
@@ -35,11 +36,18 @@ Route::middleware(['auth', 'role:admin'])
         Route::view('/reports', 'admin.coming-soon', ['title' => 'Reports'])->name('reports.index');
         Route::view('/support', 'admin.coming-soon', ['title' => 'Support'])->name('support.index');
         Route::view('/settings', 'admin.coming-soon', ['title' => 'Settings'])->name('settings.edit');
+
+        // Venue Management
+        Route::resource('venues', VenueController::class)->except(['show']);
     });
 
 Route::view('/about', 'about')->name('about');
 
 Route::get('/sports', [SportController::class, 'index'])->name('sports.index');
+
+// Public Venue Discovery
+Route::get('/venues', [VenueController::class, 'index'])->name('venues.index');
+Route::get('/venues/{venue}', [VenueController::class, 'show'])->name('venues.show');
 
 Route::middleware('auth')->group(function () {
     Route::resource('skills', SkillController::class)->except(['show']);

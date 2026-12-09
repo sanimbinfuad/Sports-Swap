@@ -1,3 +1,4 @@
+
 <nav x-data="{ open: false }" class="bg-white border-b border-gray-100">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -15,20 +16,30 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+
                     <x-nav-link :href="route('skills.index')" :active="request()->routeIs('skills.*')">
                         My Skills
                     </x-nav-link>
+
                     <x-nav-link :href="route('goals.index')" :active="request()->routeIs('goals.*')">
                         Learning Goals
                     </x-nav-link>
+
                     <x-nav-link :href="route('matches.index')" :active="request()->routeIs('matches.*')">
                         Matches
                     </x-nav-link>
+
                     <x-nav-link :href="route('swaps.index')" :active="request()->routeIs('swaps.*')">
                         Swaps
                     </x-nav-link>
+
                     <x-nav-link :href="route('sports.index')" :active="request()->routeIs('sports.*')">
                         Sports
+                    </x-nav-link>
+
+                    <!-- Venue Discovery -->
+                    <x-nav-link :href="route('venues.index')" :active="request()->routeIs('venues.*')">
+                        Venues
                     </x-nav-link>
                 </div>
             </div>
@@ -85,20 +96,30 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
+
             <x-responsive-nav-link :href="route('skills.index')" :active="request()->routeIs('skills.*')">
                 My Skills
             </x-responsive-nav-link>
+
             <x-responsive-nav-link :href="route('goals.index')" :active="request()->routeIs('goals.*')">
                 Learning Goals
             </x-responsive-nav-link>
+
             <x-responsive-nav-link :href="route('matches.index')" :active="request()->routeIs('matches.*')">
                 Matches
             </x-responsive-nav-link>
+
             <x-responsive-nav-link :href="route('swaps.index')" :active="request()->routeIs('swaps.*')">
                 Swaps
             </x-responsive-nav-link>
+
             <x-responsive-nav-link :href="route('sports.index')" :active="request()->routeIs('sports.*')">
                 Sports
+            </x-responsive-nav-link>
+
+            <!-- Venue Discovery -->
+            <x-responsive-nav-link :href="route('venues.index')" :active="request()->routeIs('venues.*')">
+                Venues
             </x-responsive-nav-link>
         </div>
 
