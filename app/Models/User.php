@@ -82,8 +82,12 @@ class User extends Authenticatable
 
     public function blockedUsers()
     {
-        return $this->belongsToMany(User::class, 'user_blocks', 'blocker_id', 'blocked_id')
-            ->withTimestamps();
+        return $this->belongsToMany(
+            User::class,
+            'user_blocks',
+            'blocker_id',
+            'blocked_id'
+        )->withTimestamps();
     }
 
     public function reportsFiled()
@@ -96,31 +100,68 @@ class User extends Authenticatable
         return $this->hasMany(UserReport::class, 'reported_user_id');
     }
 
+    // ---- R18: administrative moderation ----
+
+    public function moderationHistory()
+    {
+        return $this->hasMany(ModerationAction::class, 'user_id');
+    }
+
+    public function suspend(): void
+    {
+        $this->update(['status' => 'suspended']);
+    }
+
+    public function canBeSuspendedBy(User $admin): bool
+    {
+        return $admin->isAdmin()
+            && (int) $this->id !== (int) $admin->id
+            && ! $this->isAdmin()
+            && ! $this->isSuspended();
+    }
+
+    // ---- Existing R15 methods ----
+
     public function hasBlocked(User $other): bool
     {
-        return $this->blockedUsers()->where('users.id', $other->id)->exists();
+        return $this->blockedUsers()
+            ->where('users.id', $other->id)
+            ->exists();
     }
 
     public function hasBlockWith(User $other): bool
     {
-        return $this->hasBlocked($other) || $other->hasBlocked($this);
+        return $this->hasBlocked($other)
+            || $other->hasBlocked($this);
     }
 
     public function canBeTargetedBy(User $actor): bool
     {
-        return $this->id !== $actor->id && ! $this->isAdmin() && $this->isActive();
+        return (int) $this->id !== (int) $actor->id
+            && ! $this->isAdmin()
+            && $this->isActive();
     }
 
     public function scopeActiveMembers($query)
     {
-        return $query->where('status', 'active')->where('role', '!=', 'admin');
+        return $query
+            ->where('status', 'active')
+            ->where('role', '!=', 'admin');
     }
 
     public function scopeNotBlockedWith($query, User $viewer)
     {
         return $query
-            ->whereNotIn('users.id', UserBlock::where('blocker_id', $viewer->id)->select('blocked_id'))
-            ->whereNotIn('users.id', UserBlock::where('blocked_id', $viewer->id)->select('blocker_id'));
+            ->whereNotIn(
+                'users.id',
+                UserBlock::where('blocker_id', $viewer->id)
+                    ->select('blocked_id')
+            )
+            ->whereNotIn(
+                'users.id',
+                UserBlock::where('blocked_id', $viewer->id)
+                    ->select('blocker_id')
+            );
     }
 
     public function skills()

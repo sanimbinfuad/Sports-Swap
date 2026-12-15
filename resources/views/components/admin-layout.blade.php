@@ -5,6 +5,8 @@
         'Dashboard' => 'admin.dashboard',
         'Sports' => 'admin.sports.index',
         'Users' => 'admin.users.index',
+        'User Reports' => 'admin.user-reports.index',
+        'Moderation Log' => 'admin.moderation-log.index',
         'Reports' => 'admin.reports.index',
         'Support' => 'admin.support.index',
         'Settings' => 'admin.settings.edit',
